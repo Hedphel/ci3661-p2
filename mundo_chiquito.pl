@@ -85,4 +85,10 @@ mundo_chiquito :-
     sort(Ternas0, Ternas),
     imprimir_ternas(Ternas).
 
+% imprimir_ternas(+Lista): recorre la lista de ternas y las muestra en la consola.
+imprimir_ternas([]).
+imprimir_ternas([M-P-B | Culo]) :-
+    format("~w ~w ~w~n", [M, P, B]),
+    imprimir_ternas(Culo).
+
 % TO DO: el resto del proyecto, jaja obvio.
