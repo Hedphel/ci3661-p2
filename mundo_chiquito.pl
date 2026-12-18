@@ -72,4 +72,10 @@ terna(M, P, B) :-
     mostro(B, _, _, _),
     compatibles(P, B).
 
+% puentes(+M, +B, -Ps): Ps es la lista ordenada y sin repetidos de los
+% MEGA MOSTROS del mazo que sirven de puente entre M y B. Es [] si no hay.
+puentes(M, B, Ps) :-
+    findall(P, terna(M, P, B), Ps0),
+    sort(Ps0, Ps).
+
 % TO DO: el resto del proyecto, jaja obvio.
