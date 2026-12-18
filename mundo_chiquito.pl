@@ -13,5 +13,3 @@
 :- ensure_loaded('src/busqueda.pl').
 :- ensure_loaded('src/validacion.pl').
 :- ensure_loaded('src/consultas.pl').
-
-% TO DO: el resto del proyecto, jaja obvio.
