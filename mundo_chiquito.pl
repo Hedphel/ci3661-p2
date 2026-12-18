@@ -41,3 +41,21 @@ guardar_mazo(Archivo) :-
     forall(en_mano(N),
            format(Stream, 'en_mano(~q).~n', [N])),
     close(Stream).
+
+% compatibles(?A, ?B): los MOSTROS A y B son distintos y comparten
+% una característica (nivel, atributo o poder).
+compatibles(A, B) :-
+    mostro(A, NivA, AtrA, PodA),
+    mostro(B, NivB, AtrB, PodB),
+    A \== B,
+    contar_iguales(NivA, NivB, C1),
+    contar_iguales(AtrA, AtrB, C2),
+    contar_iguales(PodA, PodB, C3),
+    Total is C1 + C2 + C3,
+    Total =:= 1.
+
+% contar_iguales(+X, +Y, -N): N es 1 si X y Y son iguales, 0 si no.
+% Corte rojo: evita que si son iguales se evalúe la segunda cláusula
+% y devuelva 0 en backtracking.
+contar_iguales(X, Y, 1) :- X == Y, !.
+contar_iguales(_, _, 0).
