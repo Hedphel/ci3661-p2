@@ -34,3 +34,24 @@ eval_op(<,  X, Y) :- number(X), number(Y), X < Y.
 eval_op(>,  X, Y) :- number(X), number(Y), X > Y.
 eval_op(>=, X, Y) :- number(X), number(Y), X >= Y.
 eval_op(=<, X, Y) :- number(X), number(Y), X =< Y.
+
+% leer_consulta/2
+leer_consulta(Texto, Consulta) :-
+    string_lower(Texto, Minus),
+    normalizar_tildes(Minus, Limpio),
+    split_string(Limpio, " \t\n\r", " \t\n\r", Partes),
+    exclude(=( ""), Partes, NoVacias),
+    maplist(tokenizar, NoVacias, Tokens),
+    phrase(consulta(Consulta), Tokens).
+
+normalizar_tildes(Str, Out) :-
+    atom_string(Atom, Str),
+    atomic_list_concat(TrozoA, 'á', Atom),
+    atomic_list_concat(TrozoA, 'a', A1),
+    % TODO: repetir para las demás tildes
+    atom_string(A1, Out).
+
+tokenizar(Str, Num) :-
+    number_string(Num, Str), !. % corte verde: excluye ramas no numéricas
+tokenizar(Str, Atom) :-
+    atom_string(Atom, Str).
