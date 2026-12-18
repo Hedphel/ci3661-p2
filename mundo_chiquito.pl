@@ -78,4 +78,11 @@ puentes(M, B, Ps) :-
     findall(P, terna(M, P, B), Ps0),
     sort(Ps0, Ps).
 
+% mundo_chiquito/0: imprime todas las ternas válidas sin repetidos y en
+% orden lexicográfico, viene una por línea y están separadas por espacio.
+mundo_chiquito :-
+    findall(M-P-B, terna(M, P, B), Ternas0),
+    sort(Ternas0, Ternas),
+    imprimir_ternas(Ternas).
+
 % TO DO: el resto del proyecto, jaja obvio.
