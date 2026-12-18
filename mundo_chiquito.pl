@@ -59,3 +59,17 @@ compatibles(A, B) :-
 % y devuelva 0 en backtracking.
 contar_iguales(X, Y, 1) :- X == Y, !.
 contar_iguales(_, _, 0).
+
+% terna(?M, ?P, ?B): M es un MOSTRO de la mano, P un MOSTRO del mazo
+% compatible con M, y B un SUPER MOSTRO del mazo compatible con P.
+terna(M, P, B) :-
+    en_mano(M),
+    mostro(M, _, _, _),
+    en_mazo(P, _),
+    mostro(P, _, _, _),
+    compatibles(M, P),
+    en_mazo(B, _),
+    mostro(B, _, _, _),
+    compatibles(P, B).
+
+% TO DO: el resto del proyecto, jaja obvio.
