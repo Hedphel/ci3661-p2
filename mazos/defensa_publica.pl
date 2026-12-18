@@ -9,3 +9,22 @@ mostro(tomate,      3,  tierra,     1200).
 mostro(cucaracha,   1,  tierra,     1200).
 mostro(angel,       7,  luz,        2500).
 mostro(pistola,     10, fuego,      4000).
+
+conjuro(mundo_chiquito).
+
+% Mazo
+en_mazo(chainsawman, 3).
+en_mazo(muerte,      1).
+en_mazo(conquista,   2).
+en_mazo(oscuridad,   2).
+en_mazo(gravedad,    3).
+en_mazo(tomate,      3).
+en_mazo(cucaracha,   3).
+en_mazo(angel,       2).
+en_mazo(pistola,     2).
+en_mazo(mundo_chiquito, 3).
+
+% Mano
+en_mano(chainsawman).
+en_mano(gravedad).
+en_mano(muerte).
