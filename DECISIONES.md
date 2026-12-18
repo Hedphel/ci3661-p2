@@ -6,8 +6,8 @@
 
 **Opciones**: 
 1. Hacer recursión por la izquierda o por la derecha
-2. Colocar las precedencias en orden de mayor o menor precedencia
+2. Estratificar la gramática en un no terminal por cada nivel de precedencia vs. parsear una lista plana de condiciones y operadores para reordenar el árbol después.
 
-**Decisión**: Se decidió usar la recursión por la derecha, además de colocar los operadores de menor a mayor precedencia (cond_o/1 → cond_y/1 → cond_no/1 → cond_simple/1). 
+**Decisión**: Se decidió usar la recursión por la derecha, además de estratificar la gramática de menor a mayor precedencia (cond_o//1 → cond_y//1 → cond_no//1 → cond_simple//1). 
 
-**Consecuencias**: Esto permite que la gramática respete las reglas dadas y que no haya desbordamiento de pila. Si se escribiera la recursión por la izquierda (ejemplo: cond_o(A o B) --> cond_o(A), [o], cond_y(B)), entraría en recursión infinita, ocasionando un desbordamiento de pila, sin llegar a consumir tokens.
+**Consecuencias**: Esto permite que la gramática respete las reglas dadas y que no haya desbordamiento de pila. Si se escribiera la recursión por la izquierda (ejemplo: cond_o(A o B) --> cond_o(A), [o], cond_y(B)), entraría en recursión infinita, ocasionando un desbordamiento de pila, sin llegar a consumir tokens. Como desventaja, si en el futuro se agregaran más operadores o paréntesis, habría que añadir nuevos niveles o reglas a la gramática.
