@@ -55,3 +55,27 @@ tokenizar(Str, Num) :-
     number_string(Num, Str), !. % corte verde: excluye ramas no numéricas
 tokenizar(Str, Atom) :-
     atom_string(Atom, Str).
+
+% Gramática de consultas
+consulta(ternas(X))     --> [ternas, con, X], { atom(X) }.
+consulta(puentes(X, Y)) --> [puentes, de, X, a, Y], { atom(X), atom(Y) }.
+consulta(cadena(X, Y))  --> [cadena, de, X, a, Y], { atom(X), atom(Y) }.
+consulta(cartas(Cond))  --> [cartas, con], cond_o(Cond).
+consulta(cuantas(Cond)) --> [cuantas, cartas, con], cond_o(Cond).
+
+cond_o(A o B) --> cond_y(A), [o], cond_o(B).
+cond_o(A)     --> cond_y(A).
+
+cond_y(A y B) --> cond_no(A), [y], cond_y(B).
+cond_y(A)     --> cond_no(A).
+
+cond_no(no A) --> [no], cond_no(A).
+cond_no(A)    --> cond_simple(A).
+
+cond_simple(nivel > V)    --> [nivel, mayor, que, V], { number(V) }.
+cond_simple(nivel < V)    --> [nivel, menor, que, V], { number(V) }.
+cond_simple(nivel = V)    --> [nivel, V], { number(V) }.
+cond_simple(poder > V)    --> [poder, mayor, que, V], { number(V) }.
+cond_simple(poder < V)    --> [poder, menor, que, V], { number(V) }.
+cond_simple(poder = V)    --> [poder, V], { number(V) }.
+cond_simple(atributo = V) --> [atributo, V], { atom(V) }.
