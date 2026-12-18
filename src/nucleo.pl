@@ -46,4 +46,3 @@ imprimir_ternas([]).
 imprimir_ternas([M-P-B | Culo]) :-
     format("~w ~w ~w~n", [M, P, B]),
     imprimir_ternas(Culo).
-
